@@ -1,6 +1,7 @@
 """Draw the Deutschweg logo as PNG app icons (iPhone home screen, Android, manifest).
 
-Run: python scripts/make_icons.py   (needs Pillow). Writes icons/*.png.
+Run: python scripts/make_icons.py   (needs Pillow). Writes icons/*.png and the Chrome
+extension's toolbar/store icons in extension/icons/.
 The logo matches the SVG in index.html: a gold road curving up to a red dot on black.
 Icons are full-bleed squares (iOS and Android round the corners themselves) with the
 logo inside the central safe zone, so the same files work as "maskable" icons.
@@ -46,3 +47,9 @@ if __name__ == "__main__":
     for name, size in [("apple-touch-icon.png", 180), ("icon-192.png", 192), ("icon-512.png", 512)]:
         icon(size).save(OUT / name, optimize=True)
         print("wrote", OUT / name)
+    ext = OUT.parent / "extension" / "icons"
+    ext.mkdir(parents=True, exist_ok=True)
+    for size in (16, 32, 48, 128):
+        # toolbar icons are tiny: draw the logo larger so the road stays readable
+        icon(size, scale=0.9 if size <= 32 else 0.8).save(ext / f"icon-{size}.png", optimize=True)
+        print("wrote", ext / f"icon-{size}.png")

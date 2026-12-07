@@ -20,6 +20,7 @@ A calm, personal German study app. It has two scrollable **roads**: a grammar ro
 - **⚙ Settings:** adaptive mode, your level (or follow the road automatically), new cards a day, deck, card direction, read aloud, quiz length and theme.
 - **Calm road:** hover a stop and its preview opens beside it, never on top of the road; the translator folds away to an edge tab (⟩).
 - **Anki:** "⬇ Anki" on a place's word list, or ⚙ → *Export all words*, saves a `.txt` file. In Anki: *File → Import*, then pick the file (the fields are tab-separated; the tags hold the place, the level and the Goethe level).
+- **Chrome extension:** the translator in a browser popup on every page (toolbar icon, Ctrl+Shift+Y, right-click a selected word, or type `dw <word>` in the address bar). Build, install and publish: [extension/README.md](extension/README.md).
 - **No umlaut keys needed:** in exercises and the translator, type ä/ö/ü as a/o/u or ae/oe/ue and ß as ss. It counts as right, and the app shows you the proper spelling.
 - **Progress** is stored in the browser. ⚙ → *Save my progress* writes a file you can load on another device.
 
@@ -35,6 +36,7 @@ Then open http://localhost:8137.
 ```bash
 python scripts/validate_content.py
 node --test tests/*.test.mjs
+python scripts/build_extension.py   # Chrome extension → _extension/ and _extension.zip
 python scripts/goethe_check.py   # optional: needs the Goethe PDFs in references/goethe/ (not in the repo)
 ```
 
