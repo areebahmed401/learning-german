@@ -10,6 +10,7 @@ Personal German study app (A1 → C1) for one learner. They use the **Learn Germ
 
 ## Layout
 - `index.html`, `css/app.css`: shell and theme tokens (light/dark via `[data-theme]` + `prefers-color-scheme`)
+- Home-screen app (iPhone: Safari → Share → Add to Home Screen): `manifest.webmanifest`, `icons/` (from `scripts/make_icons.py`), `sw.js` (offline cache: network first, cache fallback; install caches every lesson and place listed in roadmap.json/alltag.json). A new js/css file must go in `SHELL` in sw.js (`tests/sw.test.mjs` checks); a new top-level file must go in the `cp` line of `.github/workflows/pages.yml`
 - `js/app.js`: hash router: `#/road`, `#/lesson/<id>/<step>`, `#/checkpoint/<LEVEL>`, `#/sheet/<LEVEL>`, `#/cards`, `#/quiz`, `#/prep`, `#/settings`
 - `js/place.js`: a place on the Alltag road (`#/place/<id>/<step>`: words · phrases · practice · speak); progress in progress.js `places` (`placeState`, `recordPlacePractice`, `placeStatus`); the practice step offers "I know this, skip" (`progress.skipPlace`: `done` + `skipped`, drawn ⏭ on the road, undo with `undoPlaceSkip`)
 - `js/road.js`: draws both roads: `#/road` (grammar, A1 at the bottom, C1 at the top) and `#/alltag` (places from `data/alltag.json`, chapters drawn as zones, violet via `.alltag-theme` while grammar stays green; `"soon": true` stops show locked until their file exists), the pinned stats + *Heute* strip (streaks; Quiz and Karten are the bottom dock in index.html), and the hover preview (placed beside the stop, never over the road)

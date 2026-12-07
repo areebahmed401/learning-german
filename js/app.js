@@ -176,3 +176,8 @@ import('./translator/panel.js')
 
 window.addEventListener('hashchange', route);
 route();
+
+// Offline cache for the home-screen app (sw.js). Needs http(s); skipped on file://.
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Offline cache not available:', e));
+}
