@@ -130,8 +130,13 @@ body.side-hidden .dock { right: 0; }
 #view { padding-bottom: 96px; } /* room to scroll past the dock */
 @media (max-width: 520px) {
   .dock { gap: 8px; padding: 0 10px; bottom: 10px; }
-  .dock-btn { min-width: 0; flex: 1; padding: 10px 12px; gap: 8px; }
+  /* phone: icon above a short label (data-short), so four buttons fit side by side */
+  .dock-btn { min-width: 0; flex: 1; flex-direction: column; padding: 8px 6px; gap: 2px; }
+  .dock-btn > span:not(.dock-icon) { min-width: 0; max-width: 100%; }
   .dock-btn small { display: none; }
+  .dock-btn b[data-short] { font-size: 0; }
+  .dock-btn b[data-short]::after { content: attr(data-short); font-size: .9rem; white-space: nowrap; }
+  .dock-icon { font-size: 1.35rem; }
   .dock .dock-tr { flex: 0 0 auto; }
 }
 
