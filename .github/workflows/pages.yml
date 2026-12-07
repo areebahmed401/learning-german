@@ -30,6 +30,12 @@ jobs:
         run: python scripts/validate_content.py --strict
       - name: Translator engine tests
         run: node --test tests/*.test.mjs
+      - name: Build the Chrome extension
+        run: python scripts/build_extension.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deutschweg-chrome-extension
+          path: _extension/
 
   deploy:
     needs: check
