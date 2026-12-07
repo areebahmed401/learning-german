@@ -599,3 +599,13 @@ textarea.answer { width: 100%; min-height: 80px; border: 1.5px solid var(--line)
   .sheet-card { flex: 0 0 auto; min-width: 118px; padding: 7px 10px; }
   .sheet-card b { font-size: 1rem; }
 }
+
+/* ---------- iPhone home-screen app: keep clear of the notch and the home bar ---------- */
+@supports (padding: env(safe-area-inset-bottom)) {
+  body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+  .dock { bottom: calc(14px + env(safe-area-inset-bottom)); }
+  #view { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .toast, .sheet { bottom: calc(24px + env(safe-area-inset-bottom)); }
+  @media (max-width: 520px) { .dock { bottom: calc(10px + env(safe-area-inset-bottom)); } }
+  .side { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+}
